@@ -1,0 +1,12 @@
+# data (download from Kaggle - see README)
+data/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# internal build tool
+make_handover.py

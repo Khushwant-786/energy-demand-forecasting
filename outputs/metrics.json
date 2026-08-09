@@ -1,0 +1,31 @@
+{
+  "dataset": {
+    "points": 145392,
+    "years": 16.6,
+    "test_horizon_hours": 72,
+    "num_features": 23
+  },
+  "results": {
+    "Seasonal-Naive": {
+      "MAPE": 8.22,
+      "RMSE": 3469.3
+    },
+    "ARIMA": {
+      "MAPE": 36.08,
+      "RMSE": 16287.0
+    },
+    "Prophet": {
+      "MAPE": 8.92,
+      "RMSE": 4357.2
+    },
+    "XGBoost": {
+      "MAPE": 13.11,
+      "RMSE": 5736.1
+    },
+    "LSTM": {
+      "MAPE": 12.57,
+      "RMSE": 5458.6
+    }
+  },
+  "best_model": "Seasonal-Naive"
+}
