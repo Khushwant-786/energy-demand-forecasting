@@ -1,0 +1,4 @@
+// DAX Measures — Energy Analytics (table: energy_daily from energy_daily.csv)
+Avg Daily Demand (MW)  = AVERAGE ( energy_daily[avg_demand_mw] )
+Peak Daily Demand (MW) = MAX ( energy_daily[avg_demand_mw] )
+Min Daily Demand (MW)  = MIN ( energy_daily[avg_demand_mw] )
