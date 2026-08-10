@@ -1,31 +1,44 @@
 {
   "dataset": {
     "points": 145392,
-    "years": 16.6,
-    "test_horizon_hours": 72,
+    "years": 16.6
+  },
+  "backtest": {
+    "horizon_hours": 72,
+    "n_origins": 4,
     "num_features": 23
   },
   "results": {
     "Seasonal-Naive": {
-      "MAPE": 8.22,
-      "RMSE": 3469.3
+      "MAPE_mean": 8.88,
+      "MAPE_std": 1.14,
+      "RMSE_mean": 3934.5,
+      "skill_vs_naive": 1.0
     },
     "ARIMA": {
-      "MAPE": 36.08,
-      "RMSE": 16287.0
+      "MAPE_mean": 20.15,
+      "MAPE_std": 9.3,
+      "RMSE_mean": 9078.8,
+      "skill_vs_naive": 2.307
     },
     "Prophet": {
-      "MAPE": 8.92,
-      "RMSE": 4357.2
+      "MAPE_mean": 10.27,
+      "MAPE_std": 2.06,
+      "RMSE_mean": 4540.5,
+      "skill_vs_naive": 1.154
     },
     "XGBoost": {
-      "MAPE": 13.11,
-      "RMSE": 5736.1
+      "MAPE_mean": 8.29,
+      "MAPE_std": 3.59,
+      "RMSE_mean": 3684.7,
+      "skill_vs_naive": 0.936
     },
     "LSTM": {
-      "MAPE": 12.57,
-      "RMSE": 5458.6
+      "MAPE_mean": 17.21,
+      "MAPE_std": 4.03,
+      "RMSE_mean": 7403.3,
+      "skill_vs_naive": 1.882
     }
   },
-  "best_model": "Seasonal-Naive"
+  "best_model": "XGBoost"
 }
