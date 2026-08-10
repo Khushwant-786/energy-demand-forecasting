@@ -10,3 +10,4 @@ venv/
 
 # internal build tool
 make_handover.py
+build_energy_pbip.py

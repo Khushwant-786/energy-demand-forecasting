@@ -6,7 +6,7 @@
     "defaultPowerBIDataSourceVersion": "powerBI_V3",
     "tables": [
       {
-        "name": "energy_daily",
+        "name": "fact_energy",
         "columns": [
           {
             "name": "date",
@@ -36,37 +36,62 @@
         ],
         "partitions": [
           {
-            "name": "energy_daily",
+            "name": "fact_energy",
             "mode": "import",
             "source": {
               "type": "m",
               "expression": "let\n    Source = Csv.Document(File.Contents(\"C:\\Users\\meena love kumar\\OneDrive - The Boston Consulting Group, Inc\\Love Kumar Meena\\999 Documents\\Khushwant\\Projects\\energy-demand-forecasting\\powerbi\\energy_daily.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    Typed = Table.TransformColumnTypes(Headers, {{\"date\", type date}, {\"avg_demand_mw\", type number}, {\"year\", Int64.Type}, {\"month\", type text}, {\"dow\", type text}})\nin\n    Typed"
             }
           }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "_",
+            "dataType": "int64",
+            "sourceColumn": "_",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = #table(type table [_ = Int64.Type], {{1}}) in Source"
+            }
+          }
         ],
         "measures": [
           {
             "name": "Avg Daily Demand (MW)",
-            "expression": "AVERAGE ( energy_daily[avg_demand_mw] )",
+            "expression": "AVERAGE ( fact_energy[avg_demand_mw] )",
+            "displayFolder": "Demand",
             "formatString": "#,0"
           },
           {
             "name": "Peak Daily Demand (MW)",
-            "expression": "MAX ( energy_daily[avg_demand_mw] )",
+            "expression": "MAX ( fact_energy[avg_demand_mw] )",
+            "displayFolder": "Demand",
             "formatString": "#,0"
           },
           {
             "name": "Min Daily Demand (MW)",
-            "expression": "MIN ( energy_daily[avg_demand_mw] )",
+            "expression": "MIN ( fact_energy[avg_demand_mw] )",
+            "displayFolder": "Demand",
             "formatString": "#,0"
           }
         ]
       }
     ],
+    "relationships": [],
     "annotations": [
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"energy_daily\"]"
+        "value": "[\"fact_energy\", \"_Measures\"]"
       }
     ]
   }
